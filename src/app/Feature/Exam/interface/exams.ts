@@ -1,21 +1,20 @@
-export interface RootObject {
-  message: string;
-  metadata: Metadata;
-  exams: Exam[];
-}
-
 export interface Exam {
-  _id: string;
-  title: string;
-  duration: number;
-  subject: string;
-  numberOfQuestions: number;
-  active: boolean;
-  createdAt: string;
+  status: boolean;
+  code: number;
+  payload: Payload;
 }
 
-export interface Metadata {
-  currentPage: number;
-  numberOfPages: number;
-  limit: number;
+export interface Payload {
+  diploma: Diploma;
+}
+
+export interface Diploma {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  immutable: boolean;
+  createdAt: string;
+  updatedAt: string;
+  exams: any[];
 }

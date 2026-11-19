@@ -51,14 +51,23 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: '', redirectTo: 'diploma', pathMatch: 'full' },
       {
-        path: 'dashboard',
+        path: 'diploma',
         loadComponent: () =>
           import('./Feature/dashboard/dashboard.component').then(
             (c) => c.DashboardComponent,
           ),
-        title: 'dashboard',
+        title: 'diplomas',
+      },
+
+      {
+        path: 'exams/:id',
+        loadComponent: () =>
+          import('./Feature/Exam/pages/exam-pages/exam-pages.component').then(
+            (m) => m.ExamPagesComponent,
+          ),
+        title: 'exam-Pages',
       },
 
       {

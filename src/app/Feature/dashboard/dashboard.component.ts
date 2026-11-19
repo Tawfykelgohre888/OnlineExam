@@ -17,7 +17,6 @@ import { Datum } from '../Exam/interface/get-subject';
 export class DashboardComponent implements OnInit {
   _sub = inject(SubjectService);
   subjects: Datum[] = [];
-  limit: number = 12;
   ngOnInit(): void {
     initFlowbite();
     this.displaySubject();
@@ -27,7 +26,6 @@ export class DashboardComponent implements OnInit {
     this._sub.getSubject().subscribe({
       next: (res) => {
         this.subjects = res.payload.data;
-        console.log(res, 'diploma');
       },
     });
   }
