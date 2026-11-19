@@ -39,16 +39,29 @@
         pInputText
         formControlName="email"
       />
+      <div class="flex items-center justify-end">
+        <i class="pi pi-pencil"></i>
+        <p for="email">Change</p>
+      </div>
     </div>
     <div class="card flex flex-col justify-center">
-      <label for="phone">Phone</label>
-      <input
+      <!-- <label for="phone">Phone</label> -->
+      <!-- <input
         class="p-inputtext w-100"
         class="p-inputtext"
         type="tel"
         pInputText
         formControlName="phone"
-      />
+      /> -->
+      <ngx-material-intl-tel-input
+        [fieldControl]="phone"
+        [required]="true"
+        [autoIpLookup]="false"
+        [autoSelectedCountry]="'eg'"
+        [preferredCountries]="['eg', 'sa', 'ae']"
+        [enableSearch]="true"
+      >
+      </ngx-material-intl-tel-input>
     </div>
     <div class="flex justify-around mt-5">
       <div class="card flex justify-content-center gap-2">

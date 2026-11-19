@@ -14,7 +14,7 @@ export class ExamPagesComponent implements OnInit {
   private readonly _route = inject(ActivatedRoute);
   private readonly _examServices = inject(ExamsService);
 
-  exam = signal<any[]>([]);
+  exam = signal<Exam[]>([]);
   ngOnInit() {
     const id = this._route.snapshot.paramMap.get('id');
     if (id) {
@@ -26,7 +26,7 @@ export class ExamPagesComponent implements OnInit {
     this._examServices.getAllExamsBySubject(id).subscribe({
       next: (res: Exam) => {
         this.exam.set(res.payload.diploma.exams);
-        console.log(res.payload.diploma.exams);
+        console.log(res);
       },
       error: (err) => console.log(err),
     });

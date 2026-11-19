@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { ProfileDataService } from '../../Services/profile-data.service';
 import { ButtonModule } from 'primeng/button';
@@ -7,6 +7,8 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ToastModule } from 'primeng/toast';
 import { Router } from '@angular/router';
+import { NgxMaterialIntlTelInputComponent } from 'ngx-material-intl-tel-input';
+
 @Component({
   selector: 'app-account-setting',
   imports: [
@@ -15,6 +17,7 @@ import { Router } from '@angular/router';
     ButtonModule,
     ToastModule,
     ConfirmDialogModule,
+    NgxMaterialIntlTelInputComponent,
   ],
   templateUrl: './account-setting.component.html',
   styleUrl: './account-setting.component.scss',
@@ -25,6 +28,7 @@ export class AccountSettingComponent implements OnInit {
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly router = inject(Router);
+  phone = new FormControl('');
   userForm = this.fb.nonNullable.group({
     _id: [''],
     username: [{ value: '', disabled: true }],
