@@ -54,7 +54,7 @@
         formControlName="phone"
       /> -->
       <ngx-material-intl-tel-input
-        [fieldControl]="phone"
+        [fieldControl]="userForm.get('phone')"
         [required]="true"
         [autoIpLookup]="false"
         [autoSelectedCountry]="'eg'"

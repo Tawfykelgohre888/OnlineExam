@@ -28,7 +28,7 @@ export class AccountSettingComponent implements OnInit {
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly router = inject(Router);
-  phone = new FormControl('');
+
   userForm = this.fb.nonNullable.group({
     _id: [''],
     username: [{ value: '', disabled: true }],
