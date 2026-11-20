@@ -8,11 +8,11 @@ import {
 } from '@angular/forms';
 import { AuthService } from '../../../../../../projects/auth/src/public-api';
 import { ToastrService } from 'ngx-toastr';
-
 import { SIGNUP } from '../../../../../../projects/auth/src/lib/interfaces/registerInterfae';
 import { AppInputComponent } from '../../../../shared/components/Form/app-input/app-input.component';
 import { InputOtpModule } from 'primeng/inputotp';
 import { FormsModule } from '@angular/forms';
+import { ValidationMessageComponent } from '../../../../shared/components/validation-message/validation-message.component';
 
 @Component({
   selector: 'app-register',
@@ -23,6 +23,7 @@ import { FormsModule } from '@angular/forms';
     AppInputComponent,
     InputOtpModule,
     FormsModule,
+    ValidationMessageComponent,
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',

@@ -8,6 +8,7 @@ import {
   UpdateAccount,
   UpdateAccountRequest,
 } from '../interface/Update-account';
+import { ChangePasswordRequest } from '../interface/change-password';
 
 @Injectable({
   providedIn: 'root',
@@ -30,6 +31,15 @@ export class ProfileDataService {
   deleteAccount(): Observable<any> {
     return this.httpClient.delete<any>(
       `${environment.BASE_URL}${question.deleteAccount}`,
+    );
+  }
+
+  changePassword(
+    data: ChangePasswordRequest,
+  ): Observable<ChangePasswordRequest> {
+    return this.httpClient.post<any>(
+      `${environment.BASE_URL}${question.changePassword}`,
+      data,
     );
   }
 }

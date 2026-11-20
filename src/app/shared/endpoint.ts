@@ -3,4 +3,5 @@ export const question = {
   diploma: '/api/diplomas?page=1&limit=12',
   userProfile: '/api/users/profile',
   deleteAccount: '/api/users/account',
+  changePassword: '/api/users/change-password',
 };
