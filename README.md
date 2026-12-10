@@ -1,59 +1,39 @@
 # OnlineExam
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+Frontend for an exam platform. A user signs up, signs in, picks a subject (diploma) from the dashboard, takes its exam, and manages their account settings.
 
-## Development server
+## What is in it
 
-To start a local development server, run:
+- Auth screens: login, register, reset password, and a multi step auth flow
+- Dashboard that loads the available subjects and shows them as cards
+- Exam page per subject, with its own exam and question services
+- Account area with a nested layout: account settings and change password
+- Route guards: one for the auth pages, one for the signed in area
+- HTTP interceptors for auth headers, the loading indicator and error handling
+- English and Arabic translations, with the chosen language kept in local storage
 
-```bash
-ng serve
-```
+## Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 19 with server side rendering
+- Angular Material and PrimeNG
+- ngx-translate for the English and Arabic copy
+- Flowbite, Font Awesome, ngx-toastr, ngx-spinner
+- Custom form components: input, validation message, password toggle, submit button, auth card
+- Shared validators and a typed API adapter layer
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Run locally
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open `http://localhost:4200`.
 
-## Running unit tests
+The API base URL is in `src/app/shared/environment/environment.ts`.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Build
 
 ```bash
-ng test
+npm run build
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
