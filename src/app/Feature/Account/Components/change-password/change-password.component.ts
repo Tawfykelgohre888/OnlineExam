@@ -5,6 +5,7 @@ import { ChangePasswordRequest } from '../../interface/change-password';
 import { PasswordModule } from 'primeng/password';
 import { FormsModule } from '@angular/forms';
 import { CustomButtonComponent } from '../../../../shared/components/custom-button/custom-button.component';
+import { AppInputComponent } from '../../../../shared/components/Form/app-input/app-input.component';
 
 @Component({
   selector: 'app-change-password',
@@ -13,6 +14,7 @@ import { CustomButtonComponent } from '../../../../shared/components/custom-butt
     FormsModule,
     ReactiveFormsModule,
     CustomButtonComponent,
+    AppInputComponent,
   ],
   templateUrl: './change-password.component.html',
   styleUrl: './change-password.component.scss',

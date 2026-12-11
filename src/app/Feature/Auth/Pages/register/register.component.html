@@ -67,10 +67,7 @@
           placeholder="user@example.com"
           formControlName="email"
         />
-        <app-validation-message
-          [control]="emailForm.get('email')"
-          fieldName="Email"
-        />
+
         <button
           class="bg-blue-600 py-2 text-white disabled:bg-blue-100 disabled:text-blue-400 disabled:cursor-not-allowed cursor-pointer rounded hover:bg-blue-700 transition"
           type="submit"
@@ -139,10 +136,6 @@
               [required]="false"
               formControlName="username"
             ></app-input>
-            <app-validation-message
-              [control]="registerForm.get('username')"
-              fieldName="username"
-            ></app-validation-message>
           </div>
 
           <!-- First Name + Last Name -->
@@ -155,10 +148,6 @@
                 [required]="true"
                 formControlName="firstName"
               ></app-input>
-              <app-validation-message
-                [control]="registerForm.get('firstName')"
-                fieldName="firstName"
-              ></app-validation-message>
             </div>
 
             <div class="w-[50%]">
@@ -169,10 +158,6 @@
                 [required]="true"
                 formControlName="lastName"
               ></app-input>
-              <app-validation-message
-                [control]="registerForm.get('lastName')"
-                fieldName="lastName"
-              ></app-validation-message>
             </div>
           </div>
 
@@ -197,10 +182,6 @@
               [isPassword]="true"
               formControlName="password"
             ></app-input>
-            <app-validation-message
-              [control]="registerForm.get('password')"
-              fieldName="password"
-            ></app-validation-message>
           </div>
 
           <!-- Confirm Password -->
@@ -213,10 +194,6 @@
               [isPassword]="true"
               formControlName="confirmPassword"
             ></app-input>
-            <app-validation-message
-              [control]="registerForm.get('confirmPassword')"
-              fieldName="confirmPassword"
-            ></app-validation-message>
           </div>
 
           <!-- Phone -->
@@ -228,10 +205,6 @@
               [required]="true"
               formControlName="phone"
             ></app-input>
-            <app-validation-message
-              [control]="registerForm.get('phone')"
-              fieldName="phone"
-            ></app-validation-message>
           </div>
 
           <!-- Login Link -->

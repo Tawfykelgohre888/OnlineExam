@@ -12,7 +12,6 @@ import { SIGNUP } from '../../../../../../projects/auth/src/lib/interfaces/regis
 import { AppInputComponent } from '../../../../shared/components/Form/app-input/app-input.component';
 import { InputOtpModule } from 'primeng/inputotp';
 import { FormsModule } from '@angular/forms';
-import { ValidationMessageComponent } from '../../../../shared/components/validation-message/validation-message.component';
 
 @Component({
   selector: 'app-register',
@@ -23,7 +22,6 @@ import { ValidationMessageComponent } from '../../../../shared/components/valida
     AppInputComponent,
     InputOtpModule,
     FormsModule,
-    ValidationMessageComponent,
   ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',

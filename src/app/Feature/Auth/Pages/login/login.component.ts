@@ -10,7 +10,6 @@ import {
 import { CommonModule } from '@angular/common';
 import { AppInputComponent } from '../../../../shared/components/Form/app-input/app-input.component';
 import { CustomButtonComponent } from '../../../../shared/components/custom-button/custom-button.component';
-import { ValidationMessageComponent } from '../../../../shared/components/validation-message/validation-message.component';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -20,7 +19,6 @@ import { ValidationMessageComponent } from '../../../../shared/components/valida
     CommonModule,
     AppInputComponent,
     CustomButtonComponent,
-    ValidationMessageComponent,
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
