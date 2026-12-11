@@ -26,7 +26,7 @@ export class ExamPagesComponent implements OnInit {
     this._examServices.getAllExamsBySubject(id).subscribe({
       next: (res: Exam) => {
         this.exam.set(res.payload.diploma.exams);
-        console.log(res);
+        console.log(res.payload.diploma.exams);
       },
       error: (err) => console.log(err),
     });

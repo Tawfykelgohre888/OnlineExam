@@ -10,8 +10,6 @@ export class ExamsService {
   constructor(private readonly http: HttpClient) {}
 
   getAllExamsBySubject(id: String): Observable<Exam> {
-    return this.http.get<Exam>(
-      `${environment.BASE_URL}/api/exams?page=1&limit=12/${id} `,
-    );
+    return this.http.get<Exam>(`${environment.BASE_URL}/api/diplomas/${id} `);
   }
 }
