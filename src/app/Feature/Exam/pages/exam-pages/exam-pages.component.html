@@ -1,11 +1,7 @@
 <div class="p-4 sm:ml-64">
   <div class="p-4 border-2 border-gray-200 border-dashe d rounded-lg bg-white">
     <!-- Header -->
-    <app-page-header
-      [title]="'Exam Pages'"
-      [subtitle]="'Frontend Development Exams'"
-      [icon]="'pi pi-graduation-cap text-white '"
-    />
+    <app-page-header [title]="title" [icon]="getIcon(title)" />
     <!-- Responsive Grid -->
     <div class="flex flex-wrap flex-col ml-10">
       @for (item of exam(); track item) {

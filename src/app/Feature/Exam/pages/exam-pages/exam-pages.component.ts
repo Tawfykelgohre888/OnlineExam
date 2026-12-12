@@ -13,7 +13,7 @@ import { Exam } from '../../interface/exams';
 export class ExamPagesComponent implements OnInit {
   private readonly _route = inject(ActivatedRoute);
   private readonly _examServices = inject(ExamsService);
-
+  title!: string;
   exam = signal<Exam[]>([]);
   ngOnInit() {
     const id = this._route.snapshot.paramMap.get('id');
@@ -26,9 +26,26 @@ export class ExamPagesComponent implements OnInit {
     this._examServices.getAllExamsBySubject(id).subscribe({
       next: (res: Exam) => {
         this.exam.set(res.payload.diploma.exams);
-        console.log(res.payload.diploma.exams);
+        this.title = res.payload.diploma.title;
       },
       error: (err) => console.log(err),
     });
+  }
+
+  getIcon(title: string): string {
+    if (title.includes('Front-end Diploma')) return 'pi pi-desktop';
+    if (title.includes('Node.JSss')) return 'pi pi-server';
+    if (title.includes('Postgres')) return 'pi pi-database';
+    if (title.includes('Product Management')) return 'pi pi-briefcase';
+    if (title.includes('Software Testing')) return 'pi pi-check-circle';
+    if (title.includes('Artificial Intelligence')) return 'pi pi-microchip-ai';
+    if (title.includes('Mobile App Development Diploma')) return 'pi pi-mobile';
+    if (title.includes('Cyber Security')) return 'pi pi-shield';
+    if (title.includes('Machine Learning')) return 'pi pi-chart-line';
+    if (title.includes('Data Science')) return 'pi pi-chart-bar';
+    if (title.includes('DevOps Engineering')) return 'pi pi-cloud-upload';
+    if (title.includes('Mobile App Development')) return 'pi pi-mobile';
+
+    return 'pi pi-graduation-cap';
   }
 }

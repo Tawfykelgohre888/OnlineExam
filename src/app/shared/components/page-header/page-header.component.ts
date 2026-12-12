@@ -7,7 +7,6 @@ import { Component, input } from '@angular/core';
   styleUrl: './page-header.component.scss',
 })
 export class PageHeaderComponent {
-  title = input.required<string>();
-  subtitle = input.required<string>();
+  title = input.required();
   icon = input.required<string>();
 }
