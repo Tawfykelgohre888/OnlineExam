@@ -2,6 +2,10 @@
 
 Frontend for an exam platform. A user signs up, signs in, picks a subject (diploma) from the dashboard, takes its exam, and manages their account settings.
 
+## Live demo
+
+https://online-exam-indol.vercel.app
+
 ## What is in it
 
 - Auth screens: login, register, reset password, and a multi step auth flow
