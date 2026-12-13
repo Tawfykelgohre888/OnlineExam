@@ -3,7 +3,7 @@ import { AuthlayoutComponent } from './layout/authlayout/authlayout.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { authGuard } from './core/guards/auth.guard';
 import { mainGuard } from './core/guards/main.guard';
-
+import { DiplomaComponent } from './Feature/Exam/pages/diploma/diploma.component';
 export const routes: Routes = [
   {
     path: '',
@@ -51,9 +51,9 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     canActivate: [authGuard],
     children: [
-      { path: '', redirectTo: 'diploma', pathMatch: 'full' },
+      { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
       {
-        path: 'diploma',
+        path: 'diplomas',
         loadComponent: () =>
           import('./Feature/dashboard/dashboard.component').then(
             (c) => c.DashboardComponent,
@@ -62,12 +62,12 @@ export const routes: Routes = [
       },
 
       {
-        path: 'exams/:id',
+        path: 'diploma/:id',
         loadComponent: () =>
-          import('./Feature/Exam/pages/exam-pages/exam-pages.component').then(
-            (m) => m.ExamPagesComponent,
+          import('./Feature/Exam/pages/diploma/diploma.component').then(
+            (m) => m.DiplomaComponent,
           ),
-        title: 'exam-Pages',
+        title: 'diploma',
       },
 
       {

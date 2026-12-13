@@ -1,0 +1,41 @@
+<div class="p-4 sm:ml-64">
+  <div class="p-4 border-2 border-gray-200 border-dashe d rounded-lg bg-white">
+    <!-- Header -->
+    <app-page-header [title]="title" [icon]="getIcon(title)" />
+    <!-- Responsive Grid -->
+    <div class="flex flex-wrap flex-col ml-10">
+      @for (item of exam(); track item) {
+        <div
+          class="mt-5 flex items-start gap-2 border border-gray-200 shadow hover:shadow-lg transition-all duration-300"
+        >
+          <img [src]="item.image" alt="logo" class="w-50 object-cover" />
+          <div class="text flex flex-col gap-2 p-3">
+            <div class="head flex items-center justify-between">
+              <h2 class="font-semibold text-xl text-[#155DFC]">
+                {{ item.title }}
+              </h2>
+              <div
+                class="badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full flex items-center gap-2 text-sm font-medium"
+              >
+                <div class="">
+                  <i class="pi pi-question-circle text-[#155DFC]"></i>
+                  <span class="ml-1">{{ item.questionsCount }} Questions</span>
+                </div>
+                <div class="">
+                  <i class="pi pi-stopwatch text-[#155DFC]"></i>
+                  <span class="ml-1">{{ item.duration }} min</span>
+                </div>
+              </div>
+            </div>
+            <div class="">
+              <p class="text-gray-700 text-sm">
+                {{ item.description }}
+              </p>
+            </div>
+          </div>
+        </div>
+        .
+      }
+    </div>
+  </div>
+</div>
