@@ -2,7 +2,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'mainLayout/exams/:id',
+    path: 'mainLayout/diploma/:id',
     renderMode: RenderMode.Server
   },
   {
