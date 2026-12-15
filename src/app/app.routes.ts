@@ -3,7 +3,7 @@ import { AuthlayoutComponent } from './layout/authlayout/authlayout.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { authGuard } from './core/guards/auth.guard';
 import { mainGuard } from './core/guards/main.guard';
-import { DiplomaComponent } from './Feature/Exam/pages/diploma/diploma.component';
+import { DiplomaComponent } from './feature/exam/pages/diploma/diploma.component';
 export const routes: Routes = [
   {
     path: '',
@@ -14,7 +14,7 @@ export const routes: Routes = [
       {
         path: 'login',
         loadComponent: () =>
-          import('./Feature/Auth/Pages/login/login.component').then(
+          import('./feature/auth/pages/login/login.component').then(
             (c) => c.LoginComponent,
           ),
         title: 'login',
@@ -22,7 +22,7 @@ export const routes: Routes = [
       {
         path: 'register',
         loadComponent: () =>
-          import('./Feature/Auth/Pages/register/register.component').then(
+          import('./feature/auth/pages/register/register.component').then(
             (c) => c.RegisterComponent,
           ),
         title: 'register',
@@ -30,7 +30,7 @@ export const routes: Routes = [
       {
         path: 'auth_flow',
         loadComponent: () =>
-          import('../app/Feature/Auth/Pages/auth-flow/auth-flow.component').then(
+          import('../app/feature/auth/pages/auth-flow/auth-flow.component').then(
             (c) => c.AuthFlowComponent,
           ),
         title: 'Auth Flow',
@@ -38,7 +38,7 @@ export const routes: Routes = [
       {
         path: 'resetPass',
         loadComponent: () =>
-          import('./Feature/Auth/Pages/reset-password/reset-password.component').then(
+          import('./feature/auth/pages/reset-password/reset-password.component').then(
             (c) => c.ResetPasswordComponent,
           ),
         title: 'Reset Password',
@@ -55,7 +55,7 @@ export const routes: Routes = [
       {
         path: 'diplomas',
         loadComponent: () =>
-          import('./Feature/dashboard/dashboard.component').then(
+          import('./feature/dashboard/dashboard.component').then(
             (c) => c.DashboardComponent,
           ),
         title: 'diplomas',
@@ -64,7 +64,7 @@ export const routes: Routes = [
       {
         path: 'diploma/:id',
         loadComponent: () =>
-          import('./Feature/Exam/pages/diploma/diploma.component').then(
+          import('./feature/exam/pages/diploma/diploma.component').then(
             (m) => m.DiplomaComponent,
           ),
         title: 'diploma',
@@ -73,7 +73,7 @@ export const routes: Routes = [
       {
         path: 'accountSetting',
         loadChildren: () =>
-          import('./Feature/Account/Route/account.route').then((m) => m.routes),
+          import('./feature/account/route/account.route').then((m) => m.routes),
       },
     ],
   },

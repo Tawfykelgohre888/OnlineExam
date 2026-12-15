@@ -12,14 +12,14 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import { environment } from './shared/environment/environment';
-import { headersInterceptor } from './core/Interceptor/headers/headers.interceptor';
+import { headersInterceptor } from './core/interceptor/headers/headers.interceptor';
 
 import { provideToastr } from 'ngx-toastr';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
-import { lodingInterceptor } from './core/Interceptor/loding/loding.interceptor';
-import { errorInterceptor } from './core/Interceptor/error/error.interceptor';
+import { loadingInterceptor } from './core/interceptor/loading/loading.interceptor';
+import { errorInterceptor } from './core/interceptor/error/error.interceptor';
 
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -39,7 +39,7 @@ export const appConfig: ApplicationConfig = {
       withFetch(),
       withInterceptors([
         headersInterceptor,
-        lodingInterceptor,
+        loadingInterceptor,
         errorInterceptor,
       ]),
     ),

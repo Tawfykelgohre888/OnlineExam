@@ -1,8 +1,8 @@
 import {
   questionAdapter,
   questionResponse,
-} from '../../Feature/Exam/interface/question';
+} from '../../feature/exam/interface/question';
 
 export interface Adapter {
-  questionAdaptor(data: questionResponse): questionAdapter[];
+  questionAdapter(data: questionResponse): questionAdapter[];
 }

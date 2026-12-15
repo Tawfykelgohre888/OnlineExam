@@ -5,7 +5,7 @@ import {
   RouterLinkActive,
   RouterOutlet,
 } from '@angular/router';
-import { DeleteMyAccountService } from '../../Feature/Auth/Services/delete-my-account.service';
+import { DeleteMyAccountService } from '../../feature/auth/services/delete-my-account.service';
 import { ToastrService } from 'ngx-toastr';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
