@@ -56,7 +56,7 @@ export class LoginComponent {
             'You have successfully logged in.',
             'Login Successful',
           );
-          this._router.navigate(['/mainLayout/diploma']);
+          this._router.navigate(['/mainLayout/diplomas']);
         },
         error: (err) => {
           console.error('Login failed:', err);

@@ -1,12 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ExamsService } from '../../services/exams.service';
 import { Exam } from '../../interface/exams';
 import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
 
 @Component({
   selector: 'app-diploma',
-  imports: [PageHeaderComponent],
+  imports: [PageHeaderComponent, RouterLink],
   templateUrl: './diploma.component.html',
   styleUrl: './diploma.component.scss',
 })
@@ -33,6 +33,7 @@ export class DiplomaComponent implements OnInit {
   }
 
   getIcon(title: string): string {
+    if (!title) return 'default-icon';
     if (title.includes('Front-end Diploma')) return 'pi pi-desktop';
     if (title.includes('Node.JSss')) return 'pi pi-server';
     if (title.includes('Postgres')) return 'pi pi-database';
