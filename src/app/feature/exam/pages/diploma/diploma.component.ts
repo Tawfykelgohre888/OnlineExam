@@ -33,7 +33,7 @@ export class DiplomaComponent implements OnInit {
   }
 
   getIcon(title: string): string {
-    if (!title) return 'default-icon';
+    if (!title) return 'pi pi-file';
     if (title.includes('Front-end Diploma')) return 'pi pi-desktop';
     if (title.includes('Node.JSss')) return 'pi pi-server';
     if (title.includes('Postgres')) return 'pi pi-database';

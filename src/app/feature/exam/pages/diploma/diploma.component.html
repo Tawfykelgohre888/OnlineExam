@@ -1,71 +1,83 @@
 <div class="p-4 sm:ml-64">
-  <div class="p-4 border-2 border-gray-200 border-dashe d rounded-lg bg-white">
+  <div class="p-4 border-2 border-gray-200 border-dashed rounded-lg bg-white">
     <!-- Header -->
     <app-page-header [title]="title" [icon]="getIcon(title)" />
-    <!-- Responsive Grid -->
+
     @if (exam().length === 0) {
-      <div class="emptyExam flex flex-col items-center justify-center">
-        <div class="image">
-          <img
-            src="/emptyExam.png"
-            class="w-100 h-100 object-cover"
-            alt="No exams available"
-          />
-        </div>
-        <div class="text-lg font-medium text-gray-700 mt-4">
-          <p class="text-center text-[#155DFC]">No exams available.</p>
-          <h2 class="text-center text-lg font-bold">No Exam Available Yet</h2>
-          <div class="bg-blue-500 rounded-lg p-2 mt-4">
-            <h2 class="text-center text-white font-bold">{{ title }}</h2>
-          </div>
-          <p class="text-center text-gray-600 mt-2">
-            Please check back later for new exams.
-          </p>
-        </div>
-        <button
-          class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors duration-300"
+      <!-- Empty state -->
+      <div
+        class="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center"
+      >
+        <img
+          src="/emptyExam.png"
+          alt=""
+          class="h-44 w-auto max-w-full object-contain sm:h-56"
+        />
+
+        <h2 class="mt-8 text-2xl font-bold text-gray-800">
+          No Exam Available Yet
+        </h2>
+
+        @if (title) {
+          <span
+            class="mt-3 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-[#155DFC]"
+          >
+            <i class="pi pi-book"></i>
+            {{ title }}
+          </span>
+        }
+
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-gray-500">
+          Please check back later for new exams.
+        </p>
+
+        <a
           routerLink="/mainLayout/diplomas"
+          class="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-blue-700"
         >
-          <i class="pi pi-arrow-left p-2"></i>
-          Back To Diploma
-        </button>
+          <i class="pi pi-arrow-left"></i>
+          Back To Diplomas
+        </a>
       </div>
     } @else {
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    }
-    <div class="flex flex-wrap flex-col ml-10">
-      @for (item of exam(); track item) {
-        <div
-          class="mt-5 flex items-start gap-2 border border-gray-200 shadow hover:shadow-lg transition-all duration-300"
-        >
-          <img [src]="item.image" alt="logo" class="w-50 object-cover" />
-          <div class="text flex flex-col gap-2 p-3">
-            <div class="head flex items-center justify-between">
-              <h2 class="font-semibold text-xl text-[#155DFC]">
-                {{ item.title }}
-              </h2>
-              <div
-                class="badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full flex items-center gap-2 text-sm font-medium"
-              >
-                <div class="">
-                  <i class="pi pi-question-circle text-[#155DFC]"></i>
-                  <span class="ml-1">{{ item.questionsCount }} Questions</span>
-                </div>
-                <div class="">
-                  <i class="pi pi-stopwatch text-[#155DFC]"></i>
-                  <span class="ml-1">{{ item.duration }} min</span>
+      <!-- Responsive list -->
+      <div class="mt-6 flex flex-col gap-5">
+        @for (item of exam(); track item) {
+          <div
+            class="flex items-start gap-2 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg"
+          >
+            <img
+              [src]="item.image"
+              alt="logo"
+              class="w-50 shrink-0 object-cover"
+            />
+            <div class="text flex flex-col gap-2 p-3">
+              <div class="head flex items-center justify-between gap-3">
+                <h2 class="font-semibold text-xl text-[#155DFC]">
+                  {{ item.title }}
+                </h2>
+                <div
+                  class="badge flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-800"
+                >
+                  <div>
+                    <i class="pi pi-question-circle text-[#155DFC]"></i>
+                    <span class="ml-1">{{ item.questionsCount }} Questions</span>
+                  </div>
+                  <div>
+                    <i class="pi pi-stopwatch text-[#155DFC]"></i>
+                    <span class="ml-1">{{ item.duration }} min</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="">
-              <p class="text-gray-700 text-sm">
-                {{ item.description }}
-              </p>
+              <div>
+                <p class="text-gray-700 text-sm">
+                  {{ item.description }}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-        .
-      }
-    </div>
+        }
+      </div>
+    }
   </div>
 </div>
